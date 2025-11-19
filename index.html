@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Signal Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Trading Signal Analyzer</h1>
+            <p class="subtitle">Upload a chart to analyze trading signals</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p class="upload-text">Take a photo or upload a chart image</p>
+                        <div class="upload-buttons">
+                            <button class="btn btn-primary" id="cameraBtn">
+                                Take Photo
+                            </button>
+                            <button class="btn btn-secondary" id="selectFileBtn">
+                                Select File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="Preview">
+                        <button class="btn-remove" id="removeBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="btn btn-analyze" id="analyzeBtn" style="display: none;">
+                        Get Signal
+                    </button>
+                </div>
+            </div>
+
+            <div class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="analysis-animation">
+                    <div class="spinner"></div>
+                    <h2>Analyzing chart...</h2>
+                    <div class="analysis-steps">
+                        <div class="step active">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Pattern Analysis</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Indicator Calculation</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Signal Generation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <h2>Trading Signal</h2>
+                        <div class="signal-badge" id="signalBadge">
+                            <span id="signalText"></span>
+                        </div>
+                        <div class="timeframe" id="timeframe">
+                            <span id="timeframeText"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-text">
+                        <h3>Analysis</h3>
+                        <p id="analysisText"></p>
+                    </div>
+
+                    <div class="indicators">
+                        <h3>Indicators</h3>
+                        <div class="indicators-grid">
+                            <div class="indicator-item">
+                                <span class="indicator-label">RSI</span>
+                                <span class="indicator-value" id="rsiValue"></span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="indicator-label">MACD</span>
+                                <span class="indicator-value" id="macdValue"></span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="indicator-label">EMA (50)</span>
+                                <span class="indicator-value" id="ema50Value"></span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="indicator-label">EMA (200)</span>
+                                <span class="indicator-value" id="ema200Value"></span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="indicator-label">Bollinger Bands</span>
+                                <span class="indicator-value" id="bbValue"></span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="indicator-label">Volume</span>
+                                <span class="indicator-value" id="volumeValue"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="newAnalysisBtn">
+                        New Analysis
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <video id="video" style="display: none;"></video>
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
